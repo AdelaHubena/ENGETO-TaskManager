@@ -1,0 +1,18 @@
+# Python cache soubory
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtuální prostředí
+venv/
+env/
+
+# VS Code nastavení
+.vscode/
+
+# MacOS specifické
+.DS_Store
+
+# Soubory s logy
+*.log
