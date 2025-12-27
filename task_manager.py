@@ -37,9 +37,14 @@ def odstranit_ukol():
         return
     
     zobrazit_ukoly()
+    print("\nChcete-li se vrátit zpět do hlavního menu, zadejte 'q'.")
     
     while True:
         vstup = input("\nZadejte číslo úkolu, který chcete odstranit: ").strip()
+
+        if vstup.lower() == 'q':
+            print("Akce odstraňování úkolu byla zrušena.\n")
+            break
 
         if not vstup:
             print("Zadali jste prázdný vstup. Zadejte číslo úkolu znovu.")
@@ -47,19 +52,17 @@ def odstranit_ukol():
         
         vstup = vstup.rstrip(".") 
         
-
-        try:
+        # kontrola, zda je vstup číslo
+        if vstup.isdigit():
             cislo_ukolu = int(vstup)
-        except ValueError:
-            print("Nezadali jste číslo, nebo jste zadali neplatný vstup. Prosím, zadejte číslo úkolu znovu.")
-            continue
-
-        if cislo_ukolu >= 1 and cislo_ukolu <= len(ukoly):
-            odstraneny_ukol = ukoly.pop(cislo_ukolu - 1)
-            print(f"Úkol '{odstraneny_ukol['nazev']}' byl odstraněn.\n")
-            break
+            if 1 <= cislo_ukolu <= len(ukoly):
+                odstraneny_ukol = ukoly.pop(cislo_ukolu - 1)
+                print(f"Úkol '{odstraneny_ukol['nazev']}' byl odstraněn.\n")
+                break
+            else:
+                print("Zadali jste číslo, které neexistuje. Zadejte platné číslo úkolu nebo 'q' pro návrat.")
         else:
-            print("Tento úkol neexistuje. Zadejte číslo úkolu znovu.")
+            print("\nNeplatný vstup. Zadejte číslo úkolu nebo 'q' pro návrat.")
 
 def hlavni_menu():
     # Hlavní menu programu pro výběr akce: přidat, zobrazit, odstranit úkol nebo ukončit program.
