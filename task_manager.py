@@ -1,6 +1,7 @@
 ukoly = []
 
-def pridat_ukol():   
+def pridat_ukol(): 
+    # Přidá nový úkol do seznamu. Kontroluje, aby název i popis nebyly prázdné. 
     while True:
         nazev = input("\nZadejte název úkolu: ").strip()
         if not nazev:
@@ -20,6 +21,7 @@ def pridat_ukol():
 
 
 def zobrazit_ukoly():
+    # Zobrazí všechny úkoly se seznamem názvů a popisů. Pokud jsou úkoly prázdné, vypíše zprávu.
     print("\nSeznam úkolů: ")
     if not ukoly:
         print("Seznam je prázdný. Nejsou zadány žádné úkoly.")
@@ -29,7 +31,7 @@ def zobrazit_ukoly():
 
 
 def odstranit_ukol():
-
+    # Odstraní úkol podle čísla v seznamu. Kontroluje platnost vstupu a prázdný seznam.
     if not ukoly:
         print("\nSeznam je prázdný. Nejsou zadány žádné úkoly.")
         return
@@ -60,6 +62,7 @@ def odstranit_ukol():
             print("Tento úkol neexistuje. Zadejte číslo úkolu znovu.")
 
 def hlavni_menu():
+    # Hlavní menu programu pro výběr akce: přidat, zobrazit, odstranit úkol nebo ukončit program.
     while True:
         print("\nSprávce úkolů - Hlavní menu")
         print("1. Přidat nový úkol")
